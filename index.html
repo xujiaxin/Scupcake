@@ -1,23 +1,18 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cupcake Haven | Artisanal Patisserie</title>
+    <title>Sin's cup cake | 嘉欣·沁心甜点</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&family=Pacifico&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        :root {
-            --cream: #fdfaf7;
-            --mocha: #4a3728;
-            --dusty-rose: #e29578;
-            --soft-pink: #f8edeb;
-        }
         body {
-            font-family: 'Quicksand', sans-serif;
-            background-color: var(--cream);
-            color: var(--mocha);
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfaf7;
+            color: #4a3728;
+            -webkit-font-smoothing: antialiased;
         }
         .font-serif {
             font-family: 'Playfair Display', serif;
@@ -26,31 +21,45 @@
             font-family: 'Pacifico', cursive;
         }
         .btn-primary {
-            background-color: var(--mocha);
+            background-color: #4a3728;
             color: white;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.3s ease;
         }
         .btn-primary:hover {
+            background-color: #38291e;
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px -5px rgba(74, 55, 40, 0.3);
-            background-color: #36281d;
+            box-shadow: 0 10px 20px rgba(74, 55, 40, 0.15);
         }
-        .soft-card {
-            background: white;
-            border: 1px solid rgba(226, 149, 120, 0.1);
-            box-shadow: 0 10px 30px -10px rgba(74, 55, 40, 0.05);
-        }
-        .text-accent {
-            color: var(--dusty-rose);
-        }
-        /* 自定义滑块 */
         .scrollbar-hide::-webkit-scrollbar {
             display: none;
         }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
     </style>
-    <script type="module" src="/index.tsx"></script>
+<script type="importmap">
+{
+  "imports": {
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.12.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+  }
+}
+</script>
 </head>
 <body>
     <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
 </body>
 </html>
